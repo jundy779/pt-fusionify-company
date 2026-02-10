@@ -232,7 +232,9 @@ export const logSecurityIncident = (incident: {
     severity: 'HIGH'
   };
   
-  console.warn('🚨 SECURITY INCIDENT:', logEntry);
+  if (import.meta.env.DEV) {
+    console.warn('🚨 SECURITY INCIDENT:', logEntry);
+  }
   
   // In production, send to security monitoring service
   if (typeof window !== 'undefined' && import.meta.env.PROD) {
@@ -242,7 +244,9 @@ export const logSecurityIncident = (incident: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(logEntry),
-    }).catch(console.error);
+    }).catch(() => {
+      // Silent fail in production
+    });
   }
 };
 

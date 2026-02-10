@@ -317,7 +317,10 @@ const ContactForm = () => {
         return;
       }
     } catch (error) {
-      console.warn('Network security check failed:', error);
+      // Silent in production, log in development
+      if (import.meta.env.DEV) {
+        console.warn('Network security check failed:', error);
+      }
     }
     
     // 5. BEEF & Browser Exploitation Detection
@@ -360,8 +363,10 @@ const ContactForm = () => {
         blocked: false
       });
       
-      // Don't block but log for monitoring
-      console.warn('High-risk browser fingerprinting detected:', fingerprintCheck.techniques);
+      // Don't block but log for monitoring in development
+      if (import.meta.env.DEV) {
+        console.warn('High-risk browser fingerprinting detected:', fingerprintCheck.techniques);
+      }
     }
     
     // 6. Bot Detection
@@ -551,7 +556,9 @@ const ContactForm = () => {
       bruteForceProtection.recordAttempt(userIdentifier, true);
       BruteSuiteProtection.recordAttempt(userIdentifier, true);
       
-      console.log('Email sent successfully:', result.messageId);
+      if (import.meta.env.DEV) {
+        console.log('Email sent successfully:', result.messageId);
+      }
       
       // Show success message
       setSubmitStatus('success');
@@ -564,7 +571,9 @@ const ContactForm = () => {
       });
       
     } catch (error) {
-      console.error('Form submission error:', error);
+      if (import.meta.env.DEV) {
+        console.error('Form submission error:', error);
+      }
       setSubmitStatus('error');
       setErrors({
         general: error.message || 'Failed to send message. Please try again later.',

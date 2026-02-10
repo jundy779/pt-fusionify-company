@@ -244,7 +244,9 @@ export class SecurityMonitor {
       };
       localStorage.setItem('fusionify_security_data', JSON.stringify(data));
     } catch (error) {
-      console.warn('Failed to persist security data:', error);
+      if (import.meta.env.DEV) {
+        console.warn('Failed to persist security data:', error);
+      }
     }
   }
   
@@ -258,7 +260,9 @@ export class SecurityMonitor {
         this.metrics = parsed.metrics || this.metrics;
       }
     } catch (error) {
-      console.warn('Failed to load persisted security data:', error);
+      if (import.meta.env.DEV) {
+        console.warn('Failed to load persisted security data:', error);
+      }
     }
   }
   

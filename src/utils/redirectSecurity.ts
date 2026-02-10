@@ -36,7 +36,9 @@ export const isValidRedirectUrl = (url: string): boolean => {
     
     // Check protocol
     if (!ALLOWED_PROTOCOLS.includes(parsedUrl.protocol)) {
-      console.warn(`Blocked redirect to disallowed protocol: ${parsedUrl.protocol}`);
+      if (import.meta.env.DEV) {
+        console.warn(`Blocked redirect to disallowed protocol: ${parsedUrl.protocol}`);
+      }
       return false;
     }
 
@@ -60,14 +62,18 @@ export const isValidRedirectUrl = (url: string): boolean => {
       });
 
       if (!isAllowed) {
-        console.warn(`Blocked redirect to disallowed domain: ${hostname}`);
+        if (import.meta.env.DEV) {
+          console.warn(`Blocked redirect to disallowed domain: ${hostname}`);
+        }
         return false;
       }
     }
 
     return true;
   } catch (error) {
-    console.error('Invalid URL format:', url, error);
+    if (import.meta.env.DEV) {
+      console.error('Invalid URL format:', url, error);
+    }
     return false;
   }
 };
@@ -79,7 +85,9 @@ export const isValidRedirectUrl = (url: string): boolean => {
  */
 export const safeNavigate = (url: string, fallbackUrl: string = '/'): void => {
   if (!isValidRedirectUrl(url)) {
-    console.warn(`Blocked potentially malicious redirect to: ${url}`);
+    if (import.meta.env.DEV) {
+      console.warn(`Blocked potentially malicious redirect to: ${url}`);
+    }
     window.location.href = fallbackUrl;
     return;
   }
@@ -115,7 +123,9 @@ export const safeNavigate = (url: string, fallbackUrl: string = '/'): void => {
  */
 export const safeOpenWindow = (url: string, windowName?: string): void => {
   if (!isValidRedirectUrl(url)) {
-    console.warn(`Blocked potentially malicious window.open to: ${url}`);
+    if (import.meta.env.DEV) {
+      console.warn(`Blocked potentially malicious window.open to: ${url}`);
+    }
     return;
   }
 
@@ -158,7 +168,9 @@ export const getSafeReturnUrl = (defaultUrl: string = '/'): string => {
       return returnUrl;
     }
   } catch (error) {
-    console.error('Error parsing return URL:', error);
+    if (import.meta.env.DEV) {
+      console.error('Error parsing return URL:', error);
+    }
   }
   
   return defaultUrl;

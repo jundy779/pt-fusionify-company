@@ -4,24 +4,24 @@
     <loc>https://fusionify.id/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-02-10</lastmod>
   </url>
   <url>
     <loc>https://fusionify.id/blog</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-02-10</lastmod>
   </url>
   <url>
     <loc>https://fusionify.id/privacy-policy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-02-10</lastmod>
   </url>
   <url>
     <loc>https://fusionify.id/terms-of-service</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-02-10</lastmod>
   </url>
 </urlset>

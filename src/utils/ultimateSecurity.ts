@@ -170,7 +170,9 @@ class DDoSProtection {
   }
 
   private logSecurityEvent(type: string, ip: string) {
-    console.warn(`🚨 DDOS PROTECTION: ${type} from ${ip}`);
+    if (import.meta.env.DEV) {
+      console.warn(`🚨 DDOS PROTECTION: ${type} from ${ip}`);
+    }
   }
 }
 
@@ -553,7 +555,9 @@ export const logUltimateSecurityEvent = (event: {
     source: 'ULTIMATE_SECURITY_SUITE'
   };
   
-  console.warn(`🚨 ULTIMATE SECURITY EVENT [${event.severity}]:`, logEntry);
+  if (import.meta.env.DEV) {
+    console.warn(`🚨 ULTIMATE SECURITY EVENT [${event.severity}]:`, logEntry);
+  }
   
   // In production, send to advanced SIEM/SOC
   if (typeof window !== 'undefined' && import.meta.env.PROD) {
@@ -561,6 +565,8 @@ export const logUltimateSecurityEvent = (event: {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(logEntry)
-    }).catch(console.error);
+    }).catch(() => {
+      // Silent fail in production
+    });
   }
 };

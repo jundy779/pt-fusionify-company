@@ -267,11 +267,15 @@ export const sendSecurityNotification = async (incident: SecurityIncident): Prom
       throw new Error(`Failed to send security notification: ${response.statusText}`);
     }
     
-    console.log(`🚨 Security notification sent for incident: ${incident.id}`);
+    if (import.meta.env.DEV) {
+      console.log(`🚨 Security notification sent for incident: ${incident.id}`);
+    }
     return true;
     
   } catch (error) {
-    console.error('Failed to send security notification:', error);
+    if (import.meta.env.DEV) {
+      console.error('Failed to send security notification:', error);
+    }
     return false;
   }
 };

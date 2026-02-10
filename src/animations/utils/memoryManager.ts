@@ -201,7 +201,9 @@ class MemoryManager {
 
   // Cleanup Strategies
   private performWarningCleanup(): void {
-    console.warn('Memory usage warning threshold reached, performing light cleanup');
+    if (import.meta.env.DEV) {
+      console.warn('Memory usage warning threshold reached, performing light cleanup');
+    }
     
     // Execute low priority cleanup tasks
     this.executeCleanupTasks('low');

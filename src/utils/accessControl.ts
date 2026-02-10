@@ -317,7 +317,7 @@ export class ResourceAccessControl {
       this.resou= 'undefined') {
   setInterval(() => {
     const cleaned = accessControl.cleanupExpiredSessions();
-    if (cleaned > 0) {
+    if (cleaned > 0 && import.meta.env.DEV) {
       console.log(`Cleaned up ${cleaned} expired sessions`);
     }
   }, 5 * 60 * 1000);
@@ -336,7 +336,9 @@ if (typeof window ==equiredPermission && req.user) {
       await handler(req, res);
 
     } catch (error) {
-      console.error('Secure endpoint error:', error);
+      if (import.meta.env.DEV) {
+        console.error('Secure endpoint error:', error);
+      }
       res.status(500).json({
         success: false,
         message: 'Internal server error'

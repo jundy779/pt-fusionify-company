@@ -31,8 +31,6 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
     } else {
       document.documentElement.classList.remove('dark');
     }
-    
-    console.log('Theme initialized:', initialTheme, 'Dark class:', document.documentElement.classList.contains('dark'));
   }, []);
 
   const setTheme = (newTheme: Theme) => {
@@ -45,8 +43,6 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
     } else {
       document.documentElement.classList.remove('dark');
     }
-    
-    console.log('Theme changed to:', newTheme, 'Dark class:', document.documentElement.classList.contains('dark'));
   };
 
   const toggleTheme = () => {

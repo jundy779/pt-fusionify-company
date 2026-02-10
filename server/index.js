@@ -8,6 +8,23 @@ import validator from 'validator';
 
 dotenv.config();
 
+// Validate required environment variables
+const requiredEnvVars = [
+  'SMTP_HOST',
+  'SMTP_PORT',
+  'SMTP_USER',
+  'SMTP_PASS',
+  'SMTP_TO_EMAIL'
+];
+
+const missingEnvVars = requiredEnvVars.filter(varName => !process.env[varName]);
+
+if (missingEnvVars.length > 0) {
+  console.error('❌ Missing required environment variables:', missingEnvVars.join(', '));
+  console.error('Please check your .env file and ensure all required variables are set.');
+  process.exit(1);
+}
+
 const app = express();
 const PORT = process.env.PORT || 3001;
 
@@ -91,7 +108,10 @@ const corsOptions = {
     if (allowedOrigins.indexOf(origin) !== -1) {
       callback(null, true);
     } else {
-      console.warn(`CORS blocked request from origin: ${origin}`);
+      // Silent block in production, log in development
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(`CORS blocked request from origin: ${origin}`);
+      }
       callback(new Error('Not allowed by CORS'));
     }
   },
@@ -121,14 +141,17 @@ app.use((req, res, next) => {
   });
   
   if (advancedExploitCheck.shouldBlock) {
-    console.warn(`🚨 ADVANCED EXPLOIT BLOCKED: ${clientIP}`, {
-      threats: advancedExploitCheck.threats,
-      risk: advancedExploitCheck.overallRisk,
-      url: req.url,
-      method: req.method,
-      userAgent: userAgent,
-      timestamp: new Date().toISOString()
-    });
+    // Log security events (can be sent to SIEM in production)
+    if (process.env.NODE_ENV === 'development') {
+      console.warn(`🚨 ADVANCED EXPLOIT BLOCKED: ${clientIP}`, {
+        threats: advancedExploitCheck.threats,
+        risk: advancedExploitCheck.overallRisk,
+        url: req.url,
+        method: req.method,
+        userAgent: userAgent,
+        timestamp: new Date().toISOString()
+      });
+    }
     
     return res.status(400).json({
       success: false,
@@ -141,7 +164,9 @@ app.use((req, res, next) => {
   // BruteSuite Detection
   const bruteSuiteCheck = detectBruteSuite(userAgent);
   if (bruteSuiteCheck.isBruteSuite) {
-    console.warn(`🚨 BRUTESUITE BLOCKED: ${clientIP} - ${userAgent}`);
+    if (process.env.NODE_ENV === 'development') {
+      console.warn(`🚨 BRUTESUITE BLOCKED: ${clientIP} - ${userAgent}`);
+    }
     return res.status(400).json({
       success: false,
       message: 'Brute force tool detected. Request blocked.',
@@ -153,7 +178,9 @@ app.use((req, res, next) => {
   // DDoS Protection
   const ddosCheck = ddosProtection.checkRequest(clientIP);
   if (!ddosCheck.allowed) {
-    console.warn(`🚨 DDOS BLOCKED: ${clientIP} - ${ddosCheck.reason}`);
+    if (process.env.NODE_ENV === 'development') {
+      console.warn(`🚨 DDOS BLOCKED: ${clientIP} - ${ddosCheck.reason}`);
+    }
     return res.status(429).json({
       success: false,
       message: 'Too many requests. Please try again later.',
@@ -170,14 +197,16 @@ app.use((req, res, next) => {
   });
   
   if (beefCheck.shouldBlock) {
-    console.warn(`🚨 BEEF EXPLOITATION BLOCKED: ${clientIP}`, {
-      threats: beefCheck.threats,
-      risk: beefCheck.overallRisk,
-      url: req.url,
-      method: req.method,
-      userAgent: userAgent,
-      timestamp: new Date().toISOString()
-    });
+    if (process.env.NODE_ENV === 'development') {
+      console.warn(`🚨 BEEF EXPLOITATION BLOCKED: ${clientIP}`, {
+        threats: beefCheck.threats,
+        risk: beefCheck.overallRisk,
+        url: req.url,
+        method: req.method,
+        userAgent: userAgent,
+        timestamp: new Date().toISOString()
+      });
+    }
     
     return res.status(400).json({
       success: false,
@@ -190,7 +219,9 @@ app.use((req, res, next) => {
   // Directory Enumeration Protection
   const dirEnumCheck = protectDirectoryEnum(req.path);
   if (dirEnumCheck.isBlocked) {
-    console.warn(`🚨 DIRECTORY ENUM BLOCKED: ${clientIP} - ${req.path}`);
+    if (process.env.NODE_ENV === 'development') {
+      console.warn(`🚨 DIRECTORY ENUM BLOCKED: ${clientIP} - ${req.path}`);
+    }
     return res.status(403).json({
       success: false,
       message: 'Access denied',
@@ -206,14 +237,16 @@ app.use((req, res, next) => {
   });
   
   if (threatCheck.isBlocked) {
-    console.warn(`🚨 ULTIMATE THREAT BLOCKED: ${clientIP}`, {
-      threats: threatCheck.threats,
-      severity: threatCheck.overallSeverity,
-      url: req.url,
-      method: req.method,
-      userAgent: userAgent,
-      timestamp: new Date().toISOString()
-    });
+    if (process.env.NODE_ENV === 'development') {
+      console.warn(`🚨 ULTIMATE THREAT BLOCKED: ${clientIP}`, {
+        threats: threatCheck.threats,
+        severity: threatCheck.overallSeverity,
+        url: req.url,
+        method: req.method,
+        userAgent: userAgent,
+        timestamp: new Date().toISOString()
+      });
+    }
     
     return res.status(400).json({
       success: false,
@@ -225,10 +258,12 @@ app.use((req, res, next) => {
   
   // Log suspicious but non-blocking activity
   if (threatCheck.threats.length > 0 || beefCheck.threats.length > 0) {
-    console.warn(`⚠️ SUSPICIOUS ACTIVITY: ${clientIP}`, {
-      ultimateThreats: threatCheck.threats,
-      beefThreats: beefCheck.threats
-    });
+    if (process.env.NODE_ENV === 'development') {
+      console.warn(`⚠️ SUSPICIOUS ACTIVITY: ${clientIP}`, {
+        ultimateThreats: threatCheck.threats,
+        beefThreats: beefCheck.threats
+      });
+    }
   }
   
   next();
@@ -408,13 +443,15 @@ app.post('/api/security-alert', async (req, res) => {
       });
     }
     
-    console.log(`🚨 SECURITY ALERT RECEIVED [${alert.alertLevel}]:`, {
-      id: incident.id,
-      type: incident.type,
-      severity: incident.severity,
-      timestamp: incident.timestamp,
-      blocked: incident.blocked
-    });
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`🚨 SECURITY ALERT RECEIVED [${alert.alertLevel}]:`, {
+        id: incident.id,
+        type: incident.type,
+        severity: incident.severity,
+        timestamp: incident.timestamp,
+        blocked: incident.blocked
+      });
+    }
     
     // Email options for security alert
     const securityMailOptions = {
@@ -429,11 +466,13 @@ app.post('/api/security-alert', async (req, res) => {
     // Send security alert email
     const info = await transporter.sendMail(securityMailOptions);
     
-    console.log(`✅ Security alert email sent:`, {
-      messageId: info.messageId,
-      incidentId: incident.id,
-      alertLevel: alert.alertLevel
-    });
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`✅ Security alert email sent:`, {
+        messageId: info.messageId,
+        incidentId: incident.id,
+        alertLevel: alert.alertLevel
+      });
+    }
     
     // Log security incident to file/database (in production)
     const securityLog = {
@@ -445,7 +484,9 @@ app.post('/api/security-alert', async (req, res) => {
     };
     
     // In production, save to security database
-    console.log('📝 Security incident logged:', securityLog);
+    if (process.env.NODE_ENV === 'development') {
+      console.log('📝 Security incident logged:', securityLog);
+    }
     
     res.json({
       success: true,
@@ -456,7 +497,9 @@ app.post('/api/security-alert', async (req, res) => {
     });
     
   } catch (error) {
-    console.error('❌ Error sending security alert:', error);
+    if (process.env.NODE_ENV === 'development') {
+      console.error('❌ Error sending security alert:', error);
+    }
     
     res.status(500).json({
       success: false,
@@ -527,7 +570,9 @@ app.post('/api/contact', async (req, res) => {
 
     const allInputs = Object.values(sanitizedData).join(' ');
     if (suspiciousPatterns.some(pattern => pattern.test(allInputs))) {
-      console.warn('Suspicious input detected:', req.ip, sanitizedData);
+      if (process.env.NODE_ENV === 'development') {
+        console.warn('Suspicious input detected:', req.ip, sanitizedData);
+      }
       return res.status(400).json({
         success: false,
         message: 'Invalid input detected'
@@ -558,7 +603,9 @@ User-Agent: ${req.get('User-Agent')}
     // Send email
     const info = await transporter.sendMail(mailOptions);
     
-    console.log('Email sent successfully:', info.messageId, 'from IP:', req.ip);
+    if (process.env.NODE_ENV === 'development') {
+      console.log('Email sent successfully:', info.messageId, 'from IP:', req.ip);
+    }
     
     res.json({
       success: true,
@@ -567,7 +614,9 @@ User-Agent: ${req.get('User-Agent')}
     });
 
   } catch (error) {
-    console.error('Error sending email:', error, 'from IP:', req.ip);
+    if (process.env.NODE_ENV === 'development') {
+      console.error('Error sending email:', error, 'from IP:', req.ip);
+    }
     
     res.status(500).json({
       success: false,

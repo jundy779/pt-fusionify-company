@@ -57,7 +57,9 @@ const Blog = () => {
           throw new Error('Failed to parse blog feed');
         }
       } catch (err) {
-        console.error(err);
+        if (import.meta.env.DEV) {
+          console.error('Blog fetch error:', err);
+        }
         setError(err instanceof Error ? err.message : 'Could not load blog posts. Please try again later.');
       } finally {
         setLoading(false);

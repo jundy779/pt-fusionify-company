@@ -39,7 +39,9 @@ const GDPRBanner = () => {
         const savedPrefs = JSON.parse(gdprConsent);
         setPreferences(prev => ({ ...prev, ...savedPrefs }));
       } catch (error) {
-        console.error('Error parsing GDPR preferences:', error);
+        if (import.meta.env.DEV) {
+          console.error('Error parsing GDPR preferences:', error);
+        }
       }
     }
   }, []);

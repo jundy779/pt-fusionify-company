@@ -16,7 +16,8 @@
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "generate-sitemap": "node scripts/generate-sitemap.js",
-    "analyze": "npx vite-bundle-analyzer"
+    "analyze": "npx vite-bundle-analyzer",
+    "preinstall": "node preinstall.js"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",

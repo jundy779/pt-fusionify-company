@@ -40,10 +40,6 @@ const MainLayout = ({ children }: MainLayoutProps) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
   
-  // Debug log
-  console.log('MainLayout theme:', theme);
-  console.log('Document has dark class:', document.documentElement.classList.contains('dark'));
-  
   return (
     <div 
       className="min-h-screen flex flex-col transition-colors duration-200 max-w-full overflow-x-hidden"

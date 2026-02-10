@@ -852,7 +852,9 @@ const ParticleDemo: React.FC = () => {
               floating={false}
               compact={false}
               onSettingsChange={(settings) => {
-                console.log('Accessibility settings changed:', settings);
+                if (import.meta.env.DEV) {
+                  console.log('Accessibility settings changed:', settings);
+                }
               }}
             />
           </div>

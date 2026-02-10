@@ -158,7 +158,9 @@ const MobileContactForm = () => {
         throw new Error(result.message || 'Failed to send message');
       }
 
-      console.log('Email sent successfully:', result.messageId);
+      if (import.meta.env.DEV) {
+        console.log('Email sent successfully:', result.messageId);
+      }
       
       // Show success message
       setSubmitStatus('success');
@@ -172,7 +174,9 @@ const MobileContactForm = () => {
       setCurrentStep(1);
       
     } catch (error) {
-      console.error('Form submission error:', error);
+      if (import.meta.env.DEV) {
+        console.error('Form submission error:', error);
+      }
       setSubmitStatus('error');
       setErrors({
         general: error instanceof Error ? error.message : 'Failed to send message. Please try again later.',

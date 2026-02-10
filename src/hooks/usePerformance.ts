@@ -42,16 +42,19 @@ export const usePerformance = () => {
         }
       }
 
-      console.group('🚀 Performance Metrics');
-      console.log('Load Time:', `${metrics.loadTime.toFixed(2)}ms`);
-      console.log('DOM Content Loaded:', `${metrics.domContentLoaded.toFixed(2)}ms`);
-      if (metrics.firstContentfulPaint) {
-        console.log('First Contentful Paint:', `${metrics.firstContentfulPaint.toFixed(2)}ms`);
+      // In development, log to console. In production, send to analytics service
+      if (isDevelopment) {
+        console.group('🚀 Performance Metrics');
+        console.log('Load Time:', `${metrics.loadTime.toFixed(2)}ms`);
+        console.log('DOM Content Loaded:', `${metrics.domContentLoaded.toFixed(2)}ms`);
+        if (metrics.firstContentfulPaint) {
+          console.log('First Contentful Paint:', `${metrics.firstContentfulPaint.toFixed(2)}ms`);
+        }
+        if (metrics.largestContentfulPaint) {
+          console.log('Largest Contentful Paint:', `${metrics.largestContentfulPaint.toFixed(2)}ms`);
+        }
+        console.groupEnd();
       }
-      if (metrics.largestContentfulPaint) {
-        console.log('Largest Contentful Paint:', `${metrics.largestContentfulPaint.toFixed(2)}ms`);
-      }
-      console.groupEnd();
     };
 
     // Wait for page to fully load

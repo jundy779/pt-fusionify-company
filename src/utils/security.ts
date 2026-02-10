@@ -124,9 +124,12 @@ export const validateCSRFToken = (token: string, storedToken: string): boolean =
  * Content Security Policy violation reporter
  */
 export const reportCSPViolation = (violation: any) => {
-  console.warn('CSP Violation:', violation);
+  // Only log in development
+  if (import.meta.env.DEV) {
+    console.warn('CSP Violation:', violation);
+  }
   
-  // In production, you might want to send this to your logging service
+  // In production, send to security monitoring service silently
   if (import.meta.env.PROD) {
     fetch('/api/csp-report', {
       method: 'POST',
@@ -139,7 +142,9 @@ export const reportCSPViolation = (violation: any) => {
         userAgent: navigator.userAgent,
         url: window.location.href,
       }),
-    }).catch(console.error);
+    }).catch(() => {
+      // Silent fail in production
+    });
   }
 };
 

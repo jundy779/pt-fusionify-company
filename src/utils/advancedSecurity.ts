@@ -151,7 +151,9 @@ class BruteForceProtection {
   }
 
   private logSecurityEvent(type: string, identifier: string) {
-    console.warn(`🚨 SECURITY ALERT: ${type} from ${identifier}`);
+    if (import.meta.env.DEV) {
+      console.warn(`🚨 SECURITY ALERT: ${type} from ${identifier}`);
+    }
     
     // In production, send to security monitoring
     if (typeof window !== 'undefined' && import.meta.env.PROD) {
@@ -164,7 +166,9 @@ class BruteForceProtection {
           timestamp: new Date().toISOString(),
           userAgent: navigator.userAgent
         })
-      }).catch(console.error);
+      }).catch(() => {
+        // Silent fail in production
+      });
     }
   }
 }
@@ -460,7 +464,9 @@ export const logAdvancedSecurityEvent = (event: {
     id: crypto.randomUUID?.() || Math.random().toString(36)
   };
   
-  console.warn(`🚨 ADVANCED SECURITY EVENT [${event.severity}]:`, logEntry);
+  if (import.meta.env.DEV) {
+    console.warn(`🚨 ADVANCED SECURITY EVENT [${event.severity}]:`, logEntry);
+  }
   
   // In production, send to SIEM/security monitoring
   if (typeof window !== 'undefined' && import.meta.env.PROD) {
@@ -468,6 +474,8 @@ export const logAdvancedSecurityEvent = (event: {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(logEntry)
-    }).catch(console.error);
+    }).catch(() => {
+      // Silent fail in production
+    });
   }
 };

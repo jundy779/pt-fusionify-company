@@ -241,7 +241,9 @@ export class MotionReducer {
       try {
         listener(this.settings);
       } catch (error) {
-        console.warn('Error in motion settings listener:', error);
+        if (import.meta.env.DEV) {
+          console.warn('Error in motion settings listener:', error);
+        }
       }
     });
   }

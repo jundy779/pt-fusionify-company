@@ -541,7 +541,9 @@ export const logBEEFSecurityEvent = (event: {
     source: 'BEEF_PROTECTION_SUITE'
   };
   
-  console.warn(`🚨 BEEF PROTECTION EVENT [${event.severity}]:`, logEntry);
+  if (import.meta.env.DEV) {
+    console.warn(`🚨 BEEF PROTECTION EVENT [${event.severity}]:`, logEntry);
+  }
   
   // In production, send to specialized security monitoring
   if (typeof window !== 'undefined' && import.meta.env.PROD) {
@@ -549,6 +551,8 @@ export const logBEEFSecurityEvent = (event: {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(logEntry)
-    }).catch(console.error);
+    }).catch(() => {
+      // Silent fail in production
+    });
   }
 };

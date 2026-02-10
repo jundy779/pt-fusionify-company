@@ -26,16 +26,12 @@ export default function ThreeBackground({
 
   // Performance monitoring callback
   const handlePerformanceUpdate = (fps: number, particleCount: number) => {
-    if (process.env.NODE_ENV === 'development') {
-      console.log(`3D Background Performance: ${fps}fps, ${particleCount} particles`);
-    }
+    // Performance data can be sent to analytics service in production
   };
 
   // Ready callback
   const handleReady = () => {
-    if (process.env.NODE_ENV === 'development') {
-      console.log('Advanced 3D Background system ready');
-    }
+    // Background system initialized
   };
 
   return (
