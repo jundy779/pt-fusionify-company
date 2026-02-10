@@ -1,0 +1,176 @@
+{
+  "navbar": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "services": "Layanan",
+    "team": "Tim",
+    "blog": "Blog",
+    "contact": "Kontak"
+  },
+  "hero": {
+    "badge": "Siap untuk Transformasi Digital",
+    "title_prefix": "Membangun Solusi Digital untuk",
+    "title_highlight": "Pertumbuhan Skalabel",
+    "description": "PT Fusionify Digital Store adalah perusahaan teknologi digital yang fokus membangun solusi skalabel melalui pengembangan perangkat lunak, sistem otomatisasi, dan infrastruktur aman.",
+    "cta_primary": "Mulai Kolaborasi",
+    "cta_secondary": "Jelajahi Produk"
+  },
+  "about": {
+    "badge": "Siapa Kami",
+    "title": "Profesional, Terpercaya, & Berorientasi Masa Depan",
+    "description": "Kami mengembangkan solusi end-to-end termasuk bot otomatisasi, platform digital, layanan VPN, dan aplikasi full-stack. Fokus kami adalah pada kejelasan, struktur, dan keandalan.",
+    "points": [
+      "Infrastruktur Digital Skalabel",
+      "Otomatisasi & Optimasi Alur Kerja",
+      "Konektivitas Aman & Privat"
+    ]
+  },
+  "vision": {
+    "badge": "Arah Kami",
+    "title": "Visi & Misi",
+    "vision_title": "Visi Kami",
+    "vision_desc": "Menjadi katalis evolusi digital global, menciptakan masa depan di mana teknologi memberdayakan setiap bisnis untuk mencapai potensi maksimalnya.",
+    "mission_title": "Misi Kami",
+    "mission_desc": "Menghadirkan solusi digital yang tangguh, skalabel, dan aman yang memecahkan masalah nyata dan mendorong pertumbuhan berkelanjutan bagi mitra kami."
+  },
+  "ecosystem": {
+    "badge": "Ekosistem Kami",
+    "title": "Produk Digital Inkubasi Fusionify",
+    "description": "Kami tidak hanya membangun untuk orang lain; kami membangun aset digital skalabel kami sendiri.",
+    "products": {
+      "automation": {
+        "title": "Fusionify Automation",
+        "desc": "Bot cerdas untuk otomatisasi alur kerja Telegram & WhatsApp."
+      },
+      "vpn": {
+        "title": "Fusionify VPN",
+        "desc": "Infrastruktur konektivitas berkecepatan tinggi, aman, dan privat."
+      },
+      "store": {
+        "title": "Fusionify Store",
+        "desc": "Platform marketplace produk digital yang komprehensif."
+      },
+      "pay": {
+        "title": "FTVPay",
+        "desc": "Gateway pembayaran masa depan dan infrastruktur transaksi digital."
+      }
+    }
+  },
+  "services": {
+    "badge": "Layanan Utama",
+    "title": "Solusi Digital End-to-End",
+    "items": {
+      "saas": { "title": "Pengembangan SaaS", "desc": "Membangun platform Software as a Service yang skalabel dengan arsitektur modern." },
+      "mobile": { "title": "Aplikasi Mobile", "desc": "Pengembangan Android Native menggunakan Java/Kotlin untuk performa tangguh." },
+      "web": { "title": "Web Full-Stack", "desc": "Solusi React, Next.js, dan Node.js untuk aplikasi web kompleks." },
+      "automation": { "title": "Sistem Otomatisasi", "desc": "Bot kustom dan otomatisasi alur kerja untuk meningkatkan efisiensi operasional." },
+      "secure": { "title": "Infrastruktur Aman", "desc": "Setup VPN, integrasi Cloudflare, dan manajemen server aman." },
+      "api": { "title": "Integrasi API", "desc": "Integrasi mulus layanan pihak ketiga dan gateway pembayaran." }
+    }
+  },
+  "tech": {
+    "title": "Didukung oleh Tech Stack Modern"
+  },
+  "team": {
+    "badge": "Kepemimpinan",
+    "title": "Temui Para Eksekutif",
+    "description": "Para pemikir di balik pertumbuhan strategis Fusionify.",
+    "roles": {
+      "ceo": "Chief Executive Officer",
+      "cfo": "Chief Financial Officer",
+      "cto": "Chief Technology Officer",
+      "cmo": "Chief Marketing Officer"
+    },
+    "bios": {
+      "ceo": "Visioner dengan pengalaman 5+ tahun di industri tech startup. Alumni program inkubasi teknologi terkemuka.",
+      "cfo": "Ahli strategi keuangan dengan latar belakang audit di Big 4 dan manajemen risiko investasi.",
+      "cto": "Full-stack engineer yang terobsesi dengan clean code, keamanan data, dan arsitektur scalable.",
+      "cmo": "Pakar pemasaran digital yang fokus pada growth hacking dan brand storytelling."
+    }
+  },
+  "cta": {
+    "title": "Siap Mengembangkan Bisnis Anda?",
+    "description": "Bermitra dengan PT Fusionify Digital Store untuk solusi digital yang andal, skalabel, dan masa depan.",
+    "button_primary": "Hubungi Kami",
+    "button_secondary": "Unduh Profil"
+  },
+  "blog": {
+    "badge": "Update Terbaru",
+    "title": "Wawasan Fusionify",
+    "description": "Berita, tren teknologi, dan update dari tim kami."
+  },
+  "partners": {
+    "badge": "Jaringan Kami",
+    "title": "Mitra & Klien Terpercaya",
+    "description": "Berkolaborasi dengan perusahaan visioner untuk membangun masa depan."
+  },
+  "testimonials": {
+    "badge": "Testimoni",
+    "title": "Apa Kata Klien Kami",
+    "description": "Cerita nyata dari bisnis yang telah kami bantu bertransformasi.",
+    "items": {
+      "1": {
+        "quote": "Fusionify mengubah alur kerja manual kami menjadi sistem otomatis sepenuhnya. Efisiensi meningkat 300% hanya dalam dua bulan.",
+        "name": "Budi Santoso",
+        "role": "CEO, TechLogistics"
+      },
+      "2": {
+        "quote": "Infrastruktur VPN yang mereka bangun sangat tangguh. Tim remote kami sekarang bisa bekerja aman dari mana saja tanpa lag.",
+        "name": "Amanda Wijaya",
+        "role": "Founder, CreativeHub"
+      },
+      "3": {
+        "quote": "Profesional, responsif, dan sangat ahli. Tim full-stack mereka menyelesaikan platform SaaS kompleks kami lebih cepat dari jadwal.",
+        "name": "Michael Chen",
+        "role": "CTO, FinFuture"
+      }
+    }
+  },
+  "footer": {
+    "company": "Perusahaan",
+    "services": "Layanan",
+    "contact": "Hubungi Kami",
+    "rights": "Hak cipta dilindungi undang-undang."
+  },
+  "cookies": {
+    "title": "Kami menggunakan cookies",
+    "description": "Kami menggunakan cookies untuk meningkatkan pengalaman browsing Anda, menyajikan konten yang dipersonalisasi, dan menganalisis lalu lintas kami. Dengan mengklik \"Terima Semua\", Anda menyetujui penggunaan cookies kami.",
+    "customize": "Sesuaikan preferensi",
+    "necessary_only": "Hanya yang Diperlukan",
+    "accept_all": "Terima Semua",
+    "settings_title": "Preferensi Cookie",
+    "necessary": "Cookie yang Diperlukan",
+    "necessary_desc": "Cookie ini penting agar website dapat berfungsi dengan baik. Cookie ini tidak dapat dinonaktifkan.",
+    "analytics": "Cookie Analitik",
+    "analytics_desc": "Cookie ini membantu kami memahami bagaimana pengunjung berinteraksi dengan website kami dengan mengumpulkan dan melaporkan informasi secara anonim.",
+    "marketing": "Cookie Pemasaran",
+    "marketing_desc": "Cookie ini digunakan untuk melacak pengunjung di seluruh website untuk menampilkan iklan yang relevan.",
+    "functional": "Cookie Fungsional",
+    "functional_desc": "Cookie ini memungkinkan fungsionalitas yang ditingkatkan dan personalisasi, seperti preferensi bahasa.",
+    "save_preferences": "Simpan Preferensi"
+  },
+  "contact": {
+    "badge": "Hubungi Kami",
+    "title": "Siap Memulai Proyek Anda?",
+    "description": "Mari diskusikan bagaimana kami dapat membantu mentransformasi bisnis Anda dengan solusi digital terdepan.",
+    "form_title": "Kirim pesan kepada kami",
+    "form_description": "Kami akan membalas dalam 24 jam.",
+    "name": "Nama Lengkap",
+    "name_placeholder": "Masukkan nama lengkap Anda",
+    "email": "Alamat Email",
+    "email_placeholder": "Masukkan alamat email Anda",
+    "phone": "Nomor Telepon",
+    "phone_placeholder": "+62 812 3456 7890",
+    "subject": "Subjek",
+    "subject_placeholder": "Apa yang bisa kami bantu?",
+    "message": "Pesan",
+    "message_placeholder": "Ceritakan tentang proyek atau pertanyaan Anda...",
+    "send_message": "Kirim Pesan",
+    "sending": "Mengirim...",
+    "success_message": "Pesan berhasil dikirim! Kami akan segera menghubungi Anda.",
+    "privacy_notice": "Dengan mengirimkan formulir ini, Anda menyetujui",
+    "privacy_policy": "Kebijakan Privasi",
+    "and": "dan",
+    "terms": "Syarat Layanan"
+  }
+}

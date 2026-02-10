@@ -1,0 +1,176 @@
+{
+  "navbar": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "team": "Team",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "hero": {
+    "badge": "Ready for Digital Transformation",
+    "title_prefix": "Building Digital Solutions for",
+    "title_highlight": "Scalable Growth",
+    "description": "PT Fusionify Digital Store is a digital technology company focused on building scalable solutions through software development, automation systems, and secure infrastructure.",
+    "cta_primary": "Start Collaboration",
+    "cta_secondary": "Explore Products"
+  },
+  "about": {
+    "badge": "Who We Are",
+    "title": "Professional, Trustworthy, & Future-Oriented",
+    "description": "We develop end-to-end solutions including automation bots, digital platforms, VPN services, and full-stack applications. Our focus is on clarity, structure, and reliability.",
+    "points": [
+      "Scalable Digital Infrastructure",
+      "Automation & Workflow Optimization",
+      "Secure & Private Connectivity"
+    ]
+  },
+  "vision": {
+    "badge": "Our Direction",
+    "title": "Vision & Mission",
+    "vision_title": "Our Vision",
+    "vision_desc": "To be the catalyst for global digital evolution, creating a future where technology empowers every business to reach its full potential.",
+    "mission_title": "Our Mission",
+    "mission_desc": "To deliver robust, scalable, and secure digital solutions that solve real-world problems and drive sustainable growth for our partners."
+  },
+  "ecosystem": {
+    "badge": "Our Ecosystem",
+    "title": "Digital Products Incubated by Fusionify",
+    "description": "We don't just build for others; we build our own scalable digital assets.",
+    "products": {
+      "automation": {
+        "title": "Fusionify Automation",
+        "desc": "Intelligent bots for Telegram & WhatsApp workflow automation."
+      },
+      "vpn": {
+        "title": "Fusionify VPN",
+        "desc": "High-speed, secure, and private connectivity infrastructure."
+      },
+      "store": {
+        "title": "Fusionify Store",
+        "desc": "Comprehensive digital product marketplace platform."
+      },
+      "pay": {
+        "title": "FTVPay",
+        "desc": "Future payment gateway and digital transaction infrastructure."
+      }
+    }
+  },
+  "services": {
+    "badge": "Core Services",
+    "title": "End-to-End Digital Solutions",
+    "items": {
+      "saas": { "title": "SaaS Development", "desc": "Building scalable Software as a Service platforms with modern architecture." },
+      "mobile": { "title": "Mobile Apps", "desc": "Native Android development using Java/Kotlin for robust performance." },
+      "web": { "title": "Full-Stack Web", "desc": "React, Next.js, and Node.js solutions for complex web applications." },
+      "automation": { "title": "Automation Systems", "desc": "Custom bots and workflow automation to increase operational efficiency." },
+      "secure": { "title": "Secure Infrastructure", "desc": "VPN setup, Cloudflare integration, and secure server management." },
+      "api": { "title": "API Integration", "desc": "Seamless integration of third-party services and payment gateways." }
+    }
+  },
+  "tech": {
+    "title": "Powered by Modern Tech Stack"
+  },
+  "team": {
+    "badge": "Leadership",
+    "title": "Meet the Executives",
+    "description": "The minds behind Fusionify's strategic growth.",
+    "roles": {
+      "ceo": "Chief Executive Officer",
+      "cfo": "Chief Financial Officer",
+      "cto": "Chief Technology Officer",
+      "cmo": "Chief Marketing Officer"
+    },
+    "bios": {
+      "ceo": "Visionary with 5+ years in tech startup industry. Alumni of leading tech incubation programs.",
+      "cfo": "Financial strategy expert with Big 4 audit background and investment risk management.",
+      "cto": "Full-stack engineer obsessed with clean code, data security, and scalable architecture.",
+      "cmo": "Digital marketing expert focused on growth hacking and brand storytelling."
+    }
+  },
+  "cta": {
+    "title": "Ready to Scale Your Business?",
+    "description": "Partner with PT Fusionify Digital Store for reliable, scalable, and future-proof digital solutions.",
+    "button_primary": "Contact Us",
+    "button_secondary": "Download Profile"
+  },
+  "blog": {
+    "badge": "Latest Updates",
+    "title": "Fusionify Insights",
+    "description": "News, technology trends, and updates from our team."
+  },
+  "partners": {
+    "badge": "Our Network",
+    "title": "Trusted Partners & Clients",
+    "description": "Collaborating with forward-thinking companies to build the future."
+  },
+  "testimonials": {
+    "badge": "Testimonials",
+    "title": "What Our Clients Say",
+    "description": "Real stories from businesses we've helped transform.",
+    "items": {
+      "1": {
+        "quote": "Fusionify transformed our manual workflows into a fully automated system. Efficiency increased by 300% in just two months.",
+        "name": "Budi Santoso",
+        "role": "CEO, TechLogistics"
+      },
+      "2": {
+        "quote": "The VPN infrastructure they built for us is rock solid. Our remote team can now work securely from anywhere without lag.",
+        "name": "Amanda Wijaya",
+        "role": "Founder, CreativeHub"
+      },
+      "3": {
+        "quote": "Professional, responsive, and highly skilled. Their full-stack team delivered our complex SaaS platform ahead of schedule.",
+        "name": "Michael Chen",
+        "role": "CTO, FinFuture"
+      }
+    }
+  },
+  "footer": {
+    "company": "Company",
+    "services": "Services",
+    "contact": "Contact Us",
+    "rights": "All rights reserved."
+  },
+  "cookies": {
+    "title": "We use cookies",
+    "description": "We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies.",
+    "customize": "Customize preferences",
+    "necessary_only": "Necessary Only",
+    "accept_all": "Accept All",
+    "settings_title": "Cookie Preferences",
+    "necessary": "Necessary Cookies",
+    "necessary_desc": "These cookies are essential for the website to function properly. They cannot be disabled.",
+    "analytics": "Analytics Cookies",
+    "analytics_desc": "These cookies help us understand how visitors interact with our website by collecting and reporting information anonymously.",
+    "marketing": "Marketing Cookies",
+    "marketing_desc": "These cookies are used to track visitors across websites to display relevant advertisements.",
+    "functional": "Functional Cookies",
+    "functional_desc": "These cookies enable enhanced functionality and personalization, such as language preferences.",
+    "save_preferences": "Save Preferences"
+  },
+  "contact": {
+    "badge": "Get In Touch",
+    "title": "Ready to Start Your Project?",
+    "description": "Let's discuss how we can help transform your business with cutting-edge digital solutions.",
+    "form_title": "Send us a message",
+    "form_description": "We'll get back to you within 24 hours.",
+    "name": "Full Name",
+    "name_placeholder": "Enter your full name",
+    "email": "Email Address",
+    "email_placeholder": "Enter your email address",
+    "phone": "Phone Number",
+    "phone_placeholder": "+62 812 3456 7890",
+    "subject": "Subject",
+    "subject_placeholder": "What can we help you with?",
+    "message": "Message",
+    "message_placeholder": "Tell us about your project or inquiry...",
+    "send_message": "Send Message",
+    "sending": "Sending...",
+    "success_message": "Message sent successfully! We'll get back to you soon.",
+    "privacy_notice": "By submitting this form, you agree to our",
+    "privacy_policy": "Privacy Policy",
+    "and": "and",
+    "terms": "Terms of Service"
+  }
+}

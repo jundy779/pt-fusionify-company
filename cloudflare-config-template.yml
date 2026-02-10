@@ -1,0 +1,50 @@
+# Cloudflare Tunnel Configuration Template
+# Copy this file to ~/.cloudflared/config.yml and modify as needed
+
+# Replace with your tunnel name
+tunnel: fusionify-app
+
+# Replace with your tunnel credentials file path
+# Windows: C:\Users\{username}\.cloudflared\{tunnel-id}.json
+# macOS/Linux: ~/.cloudflared/{tunnel-id}.json
+credentials-file: ~/.cloudflared/{tunnel-id}.json
+
+# Ingress rules - traffic routing
+ingress:
+  # Frontend (React App)
+  # Replace 'your-domain.com' with your actual domain
+  - hostname: app.your-domain.com
+    service: http://localhost:4173
+    originRequest:
+      httpHostHeader: app.your-domain.com
+      connectTimeout: 30s
+      tlsTimeout: 10s
+      keepAliveTimeout: 90s
+
+  # API Backend
+  - hostname: api.your-domain.com
+    service: http://localhost:3001
+    originRequest:
+      httpHostHeader: api.your-domain.com
+      connectTimeout: 30s
+      tlsTimeout: 10s
+      keepAliveTimeout: 90s
+
+  # Admin panel (optional)
+  # - hostname: admin.your-domain.com
+  #   service: http://localhost:8080
+  #   originRequest:
+  #     httpHostHeader: admin.your-domain.com
+
+  # Catch-all rule (required - must be last)
+  - service: http_status:404
+
+# Optional: Logging configuration
+# logLevel: info
+# logFile: /var/log/cloudflared.log
+
+# Optional: Metrics
+# metrics: localhost:8080
+
+# Optional: Auto-update
+# autoupdate-freq: 24h

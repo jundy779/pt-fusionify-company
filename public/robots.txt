@@ -1,0 +1,41 @@
+# Enhanced Robots.txt with Security Protection
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /administrator/
+Disallow: /wp-admin/
+Disallow: /phpmyadmin/
+Disallow: /cpanel/
+Disallow: /backup/
+Disallow: /backups/
+Disallow: /config/
+Disallow: /configs/
+Disallow: /database/
+Disallow: /db/
+Disallow: /logs/
+Disallow: /log/
+Disallow: /temp/
+Disallow: /tmp/
+Disallow: /test/
+Disallow: /tests/
+Disallow: /dev/
+Disallow: /api/private/
+Disallow: /.git/
+Disallow: /.svn/
+Disallow: /.env
+Disallow: /.htaccess
+Disallow: /server/
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /*.json$
+Disallow: /*.log$
+Disallow: /*.bak$
+
+# Security Notice: This website is protected by advanced security systems
+# Unauthorized access attempts are monitored and logged
+
+# Sitemap
+Sitemap: https://fusionify.id/sitemap.xml
+
+# Crawl-delay for security
+Crawl-delay: 1
